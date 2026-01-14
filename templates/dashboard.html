@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-2">Selamat datang di SkillHub</h2>
+<p class="text-muted">Platform kursus online berbasis REST API</p>
+
+<div class="row mb-4">
+  <div class="col-md-6">
+    <div class="card bg-primary text-white shadow">
+      <div class="card-body text-center">
+        <h5>Total Courses</h5>
+        <h1>{{ total_courses }}</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card bg-success text-white shadow">
+      <div class="card-body text-center">
+        <h5>Total Users</h5>
+        <h1>{{ total_users }}</h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h4>Latest Courses</h4>
+
+<table class="table table-striped">
+  <tr>
+    <th>Title</th>
+    <th>Price</th>
+  </tr>
+  {% for c in courses %}
+  <tr>
+    <td>{{ c.title }}</td>
+    <td>Rp {{ c.price }}</td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan="2">No courses available</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

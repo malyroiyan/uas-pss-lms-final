@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Selamat datang di SkillHub</h2>
+<p>Platform kursus online berbasis REST API (UAS Pemrograman Sisi Server)</p>
+
+<div class="row mb-4">
+  <div class="col-md-6">
+    <div class="card p-3 bg-primary text-white">
+      <h4>{{ total_courses }}</h4>
+      <p>Total Courses</p>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3 bg-success text-white">
+      <h4>{{ total_users }}</h4>
+      <p>Total Users</p>
+    </div>
+  </div>
+</div>
+
+<a href="/courses" class="btn btn-primary">📚 Lihat Kursus</a>
+<a href="/dashboard" class="btn btn-dark">📊 Dashboard</a>
+<a href="/api/courses/" class="btn btn-outline-secondary">🔗 API</a>
+<a href="/admin" class="btn btn-outline-secondary">⚙ Admin</a>
+
+<hr>
+
+<h4>Latest Courses</h4>
+<table class="table table-bordered">
+<tr><th>Title</th><th>Price</th></tr>
+{% for c in courses %}
+<tr>
+  <td>{{ c.title }}</td>
+  <td>{{ c.price }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}
+
+<div class="alert alert-info mt-4">
+<b>Backend Features (UAS)</b><br>
+✔ JWT Authentication<br>
+✔ Pagination, Filtering, Sorting<br>
+✔ Throttling API<br>
+✔ Unit Testing<br>
+✔ Swagger API Docs
+</div>
